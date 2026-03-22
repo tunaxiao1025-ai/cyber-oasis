@@ -46,6 +46,12 @@ function ensureDir(dirPath) {
   fs.mkdirSync(dirPath, { recursive: true });
 }
 
+function writeArtifactFiles(targetDir, contractName, forgeArtifact, abi) {
+  ensureDir(targetDir);
+  fs.writeFileSync(path.join(targetDir, `${contractName}.json`), JSON.stringify(forgeArtifact, null, 2));
+  fs.writeFileSync(path.join(targetDir, `${contractName}.abi.json`), JSON.stringify(abi, null, 2));
+}
+
 function writeForgeArtifacts() {
   const artifactsDir = path.join(cwd, "artifacts");
   const outDir = path.join(cwd, "out");
@@ -83,9 +89,12 @@ function writeForgeArtifacts() {
     };
 
     const targetDir = path.join(outDir, artifact.sourceName);
-    ensureDir(targetDir);
-    fs.writeFileSync(path.join(targetDir, `${artifact.contractName}.json`), JSON.stringify(forgeArtifact, null, 2));
-    fs.writeFileSync(path.join(targetDir, `${artifact.contractName}.abi.json`), JSON.stringify(artifact.abi, null, 2));
+    writeArtifactFiles(targetDir, artifact.contractName, forgeArtifact, artifact.abi);
+
+    if (artifact.sourceName.startsWith("src/systems/")) {
+      const aliasDir = path.join(outDir, path.basename(artifact.sourceName));
+      writeArtifactFiles(aliasDir, artifact.contractName, forgeArtifact, artifact.abi);
+    }
   }
 }
 
@@ -95,6 +104,10 @@ if (args[0] === "config" && args[1] === "--json") {
   process.stdout.write(
     JSON.stringify({
       ...foundry,
+      src: path.resolve(cwd, foundry.src),
+      test: path.resolve(cwd, foundry.test),
+      script: path.resolve(cwd, foundry.script),
+      out: path.resolve(cwd, foundry.out),
       remappings,
       eth_rpc_url: process.env.FOUNDRY_ETH_RPC_URL ?? process.env.RPC_HTTP_URL ?? process.env.RPC_URL ?? "http://127.0.0.1:8545",
     })
