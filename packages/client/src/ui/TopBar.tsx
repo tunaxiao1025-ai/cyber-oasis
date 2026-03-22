@@ -5,6 +5,9 @@ type TopBarProps = {
 };
 
 export function TopBar({ network }: TopBarProps) {
+  const sourceLabel =
+    network.source === "mud" ? "Live RECS" : network.source === "prototype" ? "Live Chain" : "Mock Feed";
+
   return (
     <div className="topbar">
       <div className="topbar-brand">
@@ -14,7 +17,7 @@ export function TopBar({ network }: TopBarProps) {
       <div className="topbar-meta">
         <div className={`status-pill ${network.status}`}>
           <span className="status-dot" />
-          {network.source === "mud" ? "Live RECS" : "Mock Feed"}
+          {sourceLabel}
         </div>
         <div className="hint-pill">Drag to pan</div>
         <div className="hint-pill">Wheel to zoom</div>

@@ -9,6 +9,22 @@ export default defineConfig({
   build: {
     target: "es2022",
     minify: true,
-    sourcemap: true,
+    sourcemap: false,
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules/phaser")) {
+            return "phaser";
+          }
+          if (id.includes("@latticexyz") || id.includes("viem")) {
+            return "mud";
+          }
+          if (id.includes("react") || id.includes("scheduler")) {
+            return "react-vendor";
+          }
+        },
+      },
+    },
   },
 });

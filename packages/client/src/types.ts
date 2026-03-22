@@ -67,7 +67,7 @@ export type VisualizationComponents = {
 
 export type VisualizationNetwork = {
   label: string;
-  source: "mock" | "mud";
+  source: "mock" | "mud" | "prototype";
   worldAddress?: string;
   status: "connected" | "fallback";
 };

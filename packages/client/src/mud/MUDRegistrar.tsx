@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import mudConfig from "contracts/mud.config";
 import { useRecords } from "@latticexyz/stash/react";
-import { hasLiveWorldConfig, worldAddress } from "../common";
+import { isMudLiveConfig, worldAddress } from "../common";
 import { decodeStatKey, decodeTagKey, shortAddress } from "./knownKeys";
 import { ensureLiveBridgeContext, hasSeenEntity, markSeenEntity, pushLiveEvent } from "./liveBridge";
 import { stash } from "./stash";
@@ -24,7 +24,7 @@ export function MUDRegistrar() {
   const tags = useRecords({ stash, table: tables.cyberoasis__Tag as never });
 
   useEffect(() => {
-    if (!hasLiveWorldConfig()) return;
+    if (!isMudLiveConfig()) return;
 
     const context = ensureLiveBridgeContext({
       label: "Cyber-OASIS Live World",

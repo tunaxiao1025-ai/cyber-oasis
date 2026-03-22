@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { SyncProvider } from "@latticexyz/store-sync/react";
 import { createSyncAdapter } from "@latticexyz/store-sync/internal";
-import { hasLiveWorldConfig, chainId, startBlock, worldAddress } from "./common";
+import { chainId, isMudLiveConfig, startBlock, worldAddress } from "./common";
 import { stash } from "./mud/stash";
 
 type ProvidersProps = {
@@ -9,7 +9,7 @@ type ProvidersProps = {
 };
 
 export function Providers({ children }: ProvidersProps) {
-  if (!hasLiveWorldConfig()) {
+  if (!isMudLiveConfig()) {
     return <>{children}</>;
   }
 

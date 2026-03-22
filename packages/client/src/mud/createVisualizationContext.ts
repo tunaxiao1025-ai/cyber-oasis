@@ -1,6 +1,8 @@
 import { createEventStream } from "../lib/createEventStream";
 import { createStore } from "../lib/createStore";
+import { isPrototypeLiveConfig } from "../common";
 import { createMockVisualizationContext } from "../mock/createMockVisualizationContext";
+import { createPrototypeVisualizationContext } from "../prototype/createPrototypeVisualizationContext";
 import type {
   AgentProfileRecord,
   PositionRecord,
@@ -231,6 +233,10 @@ function createLiveVisualizationContext(live: LiveContext): VisualizationContext
 export async function createVisualizationContext(): Promise<VisualizationContext> {
   if (window.__CYBER_OASIS_VISUALIZATION__) {
     return window.__CYBER_OASIS_VISUALIZATION__;
+  }
+
+  if (isPrototypeLiveConfig()) {
+    return createPrototypeVisualizationContext();
   }
 
   const live = window.__CYBER_OASIS_MUD__;

@@ -3,8 +3,10 @@
   "private": true,
   "scripts": {
     "build": "pnpm recursive run build",
+    "dev:chain": "pnpm --filter contracts node",
     "dev:client": "pnpm --filter @cyber-oasis/client dev",
     "dev:contracts": "pnpm --filter contracts dev",
+    "deploy:local": "pnpm --filter contracts deploy:local",
     "test": "pnpm recursive run test",
     "format": "prettier --write ."
   },

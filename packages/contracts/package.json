@@ -12,7 +12,9 @@
     "build": "bash -lc 'if command -v mud >/dev/null 2>&1; then PATH=\"$PWD/bin:$PATH\" mud build; else hardhat compile; fi'",
     "build:hardhat": "hardhat compile",
     "clean": "bash -lc 'if command -v forge >/dev/null 2>&1; then forge clean; fi; rm -rf cache artifacts'",
+    "deploy:local": "hardhat run scripts/deploy-local.js --network localhost",
     "dev": "mud dev-contracts",
+    "node": "hardhat node",
     "lint": "prettier --write 'src/**/*.sol'",
     "test": "hardhat test"
   },
