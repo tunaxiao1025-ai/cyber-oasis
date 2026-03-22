@@ -9,7 +9,7 @@
     "./worlds.json": "./worlds.json"
   },
   "scripts": {
-    "build": "bash -lc 'if command -v mud >/dev/null 2>&1; then mud build; else hardhat compile; fi'",
+    "build": "bash -lc 'if command -v mud >/dev/null 2>&1 && command -v forge >/dev/null 2>&1; then mud build; else hardhat compile; fi'",
     "build:hardhat": "hardhat compile",
     "clean": "bash -lc 'if command -v forge >/dev/null 2>&1; then forge clean; fi; rm -rf cache artifacts'",
     "dev": "mud dev-contracts",

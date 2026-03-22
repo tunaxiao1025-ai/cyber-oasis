@@ -4,7 +4,7 @@ import "@nomicfoundation/hardhat-network-helpers";
 
 export default {
   solidity: {
-    version: "0.8.21",
+    version: "0.8.24",
     settings: {
       viaIR: true,
       optimizer: {

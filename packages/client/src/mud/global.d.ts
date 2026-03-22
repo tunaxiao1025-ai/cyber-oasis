@@ -11,6 +11,10 @@ declare global {
     };
     __CYBER_OASIS_VISUALIZATION__?: VisualizationContext;
   }
+
+  interface WindowEventMap {
+    "cyber:oasis:mud-ready": CustomEvent;
+  }
 }
 
 export {};

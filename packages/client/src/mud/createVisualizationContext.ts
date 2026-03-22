@@ -229,6 +229,10 @@ function createLiveVisualizationContext(live: LiveContext): VisualizationContext
 }
 
 export async function createVisualizationContext(): Promise<VisualizationContext> {
+  if (window.__CYBER_OASIS_VISUALIZATION__) {
+    return window.__CYBER_OASIS_VISUALIZATION__;
+  }
+
   const live = window.__CYBER_OASIS_MUD__;
   if (live?.components?.Position) {
     return createLiveVisualizationContext(live);

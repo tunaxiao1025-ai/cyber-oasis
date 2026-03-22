@@ -5,49 +5,44 @@ export default defineWorld({
   enums: {},
   tables: {
     Position: {
-      keySchema: {
-        entity: "bytes32",
-      },
+      key: ["entity"],
       schema: {
+        entity: "bytes32",
         x: "int32",
         y: "int32",
         z: "int32",
       },
     },
     ZoneConfig: {
-      keySchema: {
-        zoneId: "uint32",
-      },
+      key: ["zoneId"],
       schema: {
-        name: "string",
+        zoneId: "uint32",
         isSafeZone: "bool",
         energyCostMultiplier: "uint32",
         ruleContract: "address",
+        name: "string",
       },
     },
     Stat: {
-      keySchema: {
+      key: ["entity", "statKey"],
+      schema: {
         entity: "bytes32",
         statKey: "bytes32",
-      },
-      schema: {
         value: "uint256",
       },
     },
     Tag: {
-      keySchema: {
+      key: ["entity", "tagId"],
+      schema: {
         entity: "bytes32",
         tagId: "bytes32",
-      },
-      schema: {
         hasTag: "bool",
       },
     },
     ActionRegistry: {
-      keySchema: {
-        actionName: "bytes32",
-      },
+      key: ["actionName"],
       schema: {
+        actionName: "bytes32",
         systemAddress: "address",
         isEnabled: "bool",
       },
