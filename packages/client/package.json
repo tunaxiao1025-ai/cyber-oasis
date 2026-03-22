@@ -9,7 +9,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@latticexyz/common": "2.2.23",
+    "@latticexyz/react": "2.2.23",
+    "@latticexyz/schema-type": "2.2.23",
+    "@latticexyz/stash": "2.2.23",
+    "@latticexyz/store-sync": "2.2.23",
+    "@latticexyz/world": "2.2.23",
     "@apollo/client": "^3.13.8",
+    "contracts": "workspace:*",
     "phaser": "^3.90.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

@@ -1,0 +1,46 @@
+{
+  "name": "contracts",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./mud.config": "./mud.config.ts",
+    "./worlds.json": "./worlds.json"
+  },
+  "scripts": {
+    "build": "bash -lc 'if command -v mud >/dev/null 2>&1; then mud build; else hardhat compile; fi'",
+    "build:hardhat": "hardhat compile",
+    "clean": "bash -lc 'if command -v forge >/dev/null 2>&1; then forge clean; fi; rm -rf cache artifacts'",
+    "dev": "mud dev-contracts",
+    "lint": "prettier --write 'src/**/*.sol'",
+    "test": "hardhat test"
+  },
+  "dependencies": {
+    "@latticexyz/cli": "2.2.23",
+    "@latticexyz/entrykit": "2.2.23",
+    "@latticexyz/schema-type": "2.2.23",
+    "@latticexyz/store": "2.2.23",
+    "@latticexyz/world": "2.2.23",
+    "@latticexyz/world-modules": "2.2.23"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.0",
+    "@nomicfoundation/hardhat-ethers": "^3.1.0",
+    "@nomicfoundation/hardhat-network-helpers": "^1.1.0",
+    "@types/chai": "^4.3.20",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.19.37",
+    "chai": "^4.5.0",
+    "ethers": "^6.16.0",
+    "forge-std": "https://github.com/foundry-rs/forge-std.git#60acb7aaadcce2d68e52986a0a66fe79f07d138f",
+    "hardhat": "^2.28.6",
+    "prettier": "^3.8.1",
+    "prettier-plugin-solidity": "^1.4.3",
+    "solhint": "^3.6.2",
+    "solhint-config-mud": "2.2.23",
+    "solhint-plugin-mud": "2.2.23",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

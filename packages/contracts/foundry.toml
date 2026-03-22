@@ -1,0 +1,17 @@
+[profile.default]
+solc = "0.8.21"
+ffi = false
+optimizer = true
+optimizer_runs = 200
+verbosity = 2
+src = "src"
+test = "test"
+out = "out"
+allow_paths = [
+  "../../node_modules"
+]
+extra_output_files = [
+  "abi",
+  "evm.bytecode"
+]
+fs_permissions = [{ access = "read", path = "./"}]

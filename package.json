@@ -1,33 +1,20 @@
 {
   "name": "cyber-oasis",
-  "version": "0.1.0",
   "private": true,
-  "type": "module",
   "scripts": {
-    "build": "hardhat compile",
-    "test": "hardhat test",
+    "build": "pnpm recursive run build",
+    "dev:client": "pnpm --filter @cyber-oasis/client dev",
+    "dev:contracts": "pnpm --filter contracts dev",
+    "test": "pnpm recursive run test",
     "format": "prettier --write ."
   },
   "devDependencies": {
-    "@nomicfoundation/hardhat-chai-matchers": "^2.1.0",
-    "@nomicfoundation/hardhat-ethers": "^3.1.0",
-    "@nomicfoundation/hardhat-ignition-ethers": "^0.15.14",
-    "@nomicfoundation/hardhat-network-helpers": "^1.1.0",
-    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
-    "@nomicfoundation/hardhat-verify": "^2.1.0",
-    "@typechain/ethers-v6": "^0.5.0",
-    "@typechain/hardhat": "^9.0.0",
-    "@types/chai": "^4.2.0",
-    "@types/mocha": "^10.0.0",
-    "@types/node": "^20.0.0",
-    "chai": "^4.2.0",
-    "ethers": "^6.14.0",
-    "hardhat": "^2.28.6",
-    "hardhat-gas-reporter": "^2.3.0",
-    "prettier": "^3.3.3",
-    "solidity-coverage": "^0.8.1",
-    "ts-node": "^10.9.2",
-    "typechain": "^8.3.0",
-    "typescript": "^5.8.3"
+    "@latticexyz/cli": "2.2.23",
+    "@latticexyz/common": "2.2.23",
+    "@latticexyz/explorer": "2.2.23",
+    "@latticexyz/store-indexer": "2.2.23",
+    "mprocs": "^0.7.3",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3"
   }
 }
