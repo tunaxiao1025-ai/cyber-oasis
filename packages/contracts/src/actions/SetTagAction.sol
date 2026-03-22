@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.8.21;
 
-import { IActionSystem } from "../../interfaces/IActionSystem.sol";
-import { RouterOnlySystem } from "./RouterOnlySystem.sol";
+import { IActionSystem } from "../interfaces/IActionSystem.sol";
+import { RouterOnlyAction } from "./RouterOnlyAction.sol";
 
-contract SetTagSystem is RouterOnlySystem, IActionSystem {
+contract SetTagAction is RouterOnlyAction, IActionSystem {
   struct SetTagPayload {
     bytes32 tagId;
     bool hasTag;
@@ -12,7 +12,7 @@ contract SetTagSystem is RouterOnlySystem, IActionSystem {
 
   event TagUpdated(bytes32 indexed actor, bytes32 indexed target, bytes32 indexed tagId, bool hasTag);
 
-  constructor(address _world, address _router) RouterOnlySystem(_world, _router) {}
+  constructor(address _world, address _router) RouterOnlyAction(_world, _router) {}
 
   function execute(
     bytes32 actor,

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.8.21;
 
-import { CyberOasisBaseSystem } from "../CyberOasisBaseSystem.sol";
+import { CyberOasisBaseSystem } from "../systems/CyberOasisBaseSystem.sol";
 
-abstract contract RouterOnlySystem is CyberOasisBaseSystem {
+abstract contract RouterOnlyAction is CyberOasisBaseSystem {
   error NotRouter(address caller);
 
   address public immutable router;

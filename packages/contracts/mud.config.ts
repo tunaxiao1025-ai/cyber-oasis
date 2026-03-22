@@ -2,6 +2,7 @@ import { defineWorld } from "@latticexyz/world";
 
 export default defineWorld({
   namespace: "cyberoasis",
+  excludeSystems: ["CyberOasisBaseSystem"],
   enums: {},
   tables: {
     Position: {

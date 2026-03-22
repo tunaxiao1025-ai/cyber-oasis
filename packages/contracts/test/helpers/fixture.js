@@ -21,12 +21,12 @@ export async function deployFixture() {
   const store = await ethers.deployContract("CyberOasisStore", [owner.address]);
   const router = await ethers.deployContract("RouterSystem", [await store.getAddress()]);
   const adminSystem = await ethers.deployContract("AdminSystem", [await store.getAddress(), admin.address]);
-  const moveSystem = await ethers.deployContract("MoveSystem", [await store.getAddress(), await router.getAddress()]);
-  const transferSystem = await ethers.deployContract("TransferEnergySystem", [
+  const moveSystem = await ethers.deployContract("MoveAction", [await store.getAddress(), await router.getAddress()]);
+  const transferSystem = await ethers.deployContract("TransferEnergyAction", [
     await store.getAddress(),
     await router.getAddress(),
   ]);
-  const setTagSystem = await ethers.deployContract("SetTagSystem", [await store.getAddress(), await router.getAddress()]);
+  const setTagSystem = await ethers.deployContract("SetTagAction", [await store.getAddress(), await router.getAddress()]);
   const defaultRule = await ethers.deployContract("DefaultZoneRule");
   const rejectMoveRule = await ethers.deployContract("RejectActionRule", [
     actionMove,

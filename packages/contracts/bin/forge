@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+const args = process.argv.slice(2);
+const cwd = process.cwd();
+
+function parseRemappings(filePath) {
+  if (!fs.existsSync(filePath)) return [];
+  return fs
+    .readFileSync(filePath, "utf8")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+function parseFoundryToml(filePath) {
+  const defaults = {
+    src: "src",
+    test: "test",
+    script: "script",
+    out: "out",
+  };
+
+  if (!fs.existsSync(filePath)) return defaults;
+  const text = fs.readFileSync(filePath, "utf8");
+  for (const key of Object.keys(defaults)) {
+    const match = text.match(new RegExp(`^${key}\\s*=\\s*"([^"]+)"`, "m"));
+    if (match) defaults[key] = match[1];
+  }
+  return defaults;
+}
+
+function walk(dir) {
+  if (!fs.existsSync(dir)) return [];
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  return entries.flatMap((entry) => {
+    const fullPath = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(fullPath) : [fullPath];
+  });
+}
+
+function ensureDir(dirPath) {
+  fs.mkdirSync(dirPath, { recursive: true });
+}
+
+function writeForgeArtifacts() {
+  const artifactsDir = path.join(cwd, "artifacts");
+  const outDir = path.join(cwd, "out");
+  ensureDir(outDir);
+
+  const artifactFiles = walk(artifactsDir).filter((file) => file.endsWith(".json") && !file.endsWith(".dbg.json") && !file.includes("/build-info/"));
+  for (const artifactFile of artifactFiles) {
+    const artifact = JSON.parse(fs.readFileSync(artifactFile, "utf8"));
+    if (!artifact.contractName || !artifact.sourceName) continue;
+
+    const dbgFile = artifactFile.replace(/\.json$/, ".dbg.json");
+    if (!fs.existsSync(dbgFile)) continue;
+
+    const dbg = JSON.parse(fs.readFileSync(dbgFile, "utf8"));
+    const buildInfoPath = path.resolve(path.dirname(dbgFile), dbg.buildInfo);
+    const buildInfo = JSON.parse(fs.readFileSync(buildInfoPath, "utf8"));
+    const buildContract = buildInfo.output?.contracts?.[artifact.sourceName]?.[artifact.contractName];
+    if (!buildContract) continue;
+
+    const metadata = typeof buildContract.metadata === "string" ? JSON.parse(buildContract.metadata) : buildContract.metadata;
+    const bytecodeObject = artifact.bytecode && artifact.bytecode !== "0x" ? artifact.bytecode : "0x";
+    const deployedBytecodeObject =
+      artifact.deployedBytecode && artifact.deployedBytecode !== "0x" ? artifact.deployedBytecode : "0x";
+    const forgeArtifact = {
+      abi: artifact.abi,
+      bytecode: {
+        object: bytecodeObject,
+        linkReferences: artifact.linkReferences ?? {},
+      },
+      deployedBytecode: {
+        object: deployedBytecodeObject,
+        linkReferences: artifact.deployedLinkReferences ?? {},
+      },
+      metadata,
+    };
+
+    const targetDir = path.join(outDir, artifact.sourceName);
+    ensureDir(targetDir);
+    fs.writeFileSync(path.join(targetDir, `${artifact.contractName}.json`), JSON.stringify(forgeArtifact, null, 2));
+    fs.writeFileSync(path.join(targetDir, `${artifact.contractName}.abi.json`), JSON.stringify(artifact.abi, null, 2));
+  }
+}
+
+if (args[0] === "config" && args[1] === "--json") {
+  const foundry = parseFoundryToml(path.join(cwd, "foundry.toml"));
+  const remappings = parseRemappings(path.join(cwd, "remappings.txt"));
+  process.stdout.write(
+    JSON.stringify({
+      ...foundry,
+      remappings,
+      eth_rpc_url: process.env.FOUNDRY_ETH_RPC_URL ?? process.env.RPC_HTTP_URL ?? process.env.RPC_URL ?? "http://127.0.0.1:8545",
+    })
+  );
+  process.exit(0);
+}
+
+if (args[0] === "build") {
+  const result = spawnSync("pnpm", ["exec", "hardhat", "compile"], {
+    cwd,
+    stdio: "inherit",
+    shell: process.platform === "win32",
+  });
+  if ((result.status ?? 1) === 0) {
+    writeForgeArtifacts();
+  }
+  process.exit(result.status ?? 1);
+}
+
+process.stderr.write(`forge shim only supports 'forge config --json' and 'forge build'. Received: ${args.join(" ")}\n`);
+process.exit(1);

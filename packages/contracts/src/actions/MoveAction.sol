@@ -1,23 +1,23 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.8.21;
 
-import { IActionSystem } from "../../interfaces/IActionSystem.sol";
-import { CyberOasisConstants } from "../../lib/CyberOasisConstants.sol";
-import { CyberOasisStore } from "../../storage/CyberOasisStore.sol";
-import { RouterOnlySystem } from "./RouterOnlySystem.sol";
+import { IActionSystem } from "../interfaces/IActionSystem.sol";
+import { CyberOasisConstants } from "../lib/CyberOasisConstants.sol";
+import { CyberOasisStore } from "../storage/CyberOasisStore.sol";
+import { RouterOnlyAction } from "./RouterOnlyAction.sol";
 
-contract MoveSystem is RouterOnlySystem, IActionSystem {
+contract MoveAction is RouterOnlyAction, IActionSystem {
   struct MovePayload {
     int32 dx;
     int32 dy;
     int32 dz;
   }
 
-  error InvalidZone(int32 zoneId);
+  error InvalidMoveZone(int32 zoneId);
 
   event AgentMoved(bytes32 indexed actor, int32 x, int32 y, int32 z, uint256 energySpent);
 
-  constructor(address _world, address _router) RouterOnlySystem(_world, _router) {}
+  constructor(address _world, address _router) RouterOnlyAction(_world, _router) {}
 
   function execute(
     bytes32 actor,
@@ -30,7 +30,7 @@ contract MoveSystem is RouterOnlySystem, IActionSystem {
     int32 nextX = current.x + moveData.dx;
     int32 nextY = current.y + moveData.dy;
     int32 nextZ = current.z + moveData.dz;
-    if (nextZ < 0) revert InvalidZone(nextZ);
+    if (nextZ < 0) revert InvalidMoveZone(nextZ);
 
     uint32 zoneId = uint32(uint32(int32(nextZ)));
     CyberOasisStore.ZoneConfigData memory zone = _store().getZoneConfig(zoneId);
